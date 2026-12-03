@@ -16,14 +16,16 @@ RUN git init -q \
  && git fetch -q --depth 1 origin "$RAWGRAPHS_REF" \
  && git checkout -q FETCH_HEAD
 # rollup only: rawgraphs' own `yarn build` also copies itself into sibling folders.
-RUN yarn install --frozen-lockfile --network-timeout 600000 && npx rollup -c
+# `yarn rollup` runs the rollup in rawgraphs' yarn.lock, not whatever npx fetches.
+RUN yarn install --frozen-lockfile --network-timeout 600000 && yarn rollup -c
 
 # ---- build the app -----------------------------------------------------------
 FROM node:22.23-alpine3.23 AS build
 # No git hooks in an image build.
 ENV HUSKY=0
 COPY --from=charts /charts /charts
-RUN cd /charts && yarn link
+WORKDIR /charts
+RUN yarn link
 WORKDIR /app
 COPY package.json yarn.lock ./
 RUN yarn link "@rawgraphs/rawgraphs-charts" \
