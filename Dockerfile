@@ -17,19 +17,22 @@ RUN git init -q \
  && git checkout -q FETCH_HEAD
 # rollup only: rawgraphs' own `yarn build` also copies itself into sibling folders.
 # `yarn rollup` runs the rollup in rawgraphs' yarn.lock, not whatever npx fetches.
-RUN yarn install --frozen-lockfile --network-timeout 600000 && yarn rollup -c
+# --ignore-scripts: no dependency's install scripts run in the build.
+RUN yarn install --frozen-lockfile --ignore-scripts --network-timeout 600000 && yarn rollup -c
 
 # ---- build the app -----------------------------------------------------------
 FROM node:22.23-alpine3.23 AS build
-# No git hooks in an image build.
-ENV HUSKY=0
 COPY --from=charts /charts /charts
 WORKDIR /charts
 RUN yarn link
 WORKDIR /app
 COPY package.json yarn.lock ./
+# --ignore-scripts: no install scripts run, the app's own (husky's git hooks)
+# included. The dependencies' only print messages, except Cypress's, which
+# downloads its test browser, and esbuild's, which checks a binary that its
+# platform package already installs.
 RUN yarn link "@rawgraphs/rawgraphs-charts" \
- && yarn install --frozen-lockfile --network-timeout 600000
+ && yarn install --frozen-lockfile --ignore-scripts --network-timeout 600000
 COPY . .
 RUN RUNTIME_ENV=1 yarn build
 
@@ -39,4 +42,12 @@ COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 # nginx's entrypoint runs this before starting: it writes env.js.
 COPY --chmod=755 docker/40-env-js.sh /docker-entrypoint.d/40-env-js.sh
 COPY --from=build /app/build /usr/share/nginx/html
+# Run as the image's nginx user (uid 101). It writes only its pid file (moved
+# to /tmp), its temp files and env.js; the site and config stay root's. Docker
+# lets a container's non-root processes listen on port 80.
+RUN sed -i -e '/^user /d' -e 's,^pid .*,pid /tmp/nginx.pid;,' /etc/nginx/nginx.conf \
+ && chown nginx:nginx /var/cache/nginx \
+ && touch /usr/share/nginx/html/env.js \
+ && chown nginx:nginx /usr/share/nginx/html/env.js
+USER nginx
 EXPOSE 80
