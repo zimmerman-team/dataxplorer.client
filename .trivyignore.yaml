@@ -1,0 +1,641 @@
+# Known high and critical vulnerabilities that the Security check
+# (.github/workflows/security.yaml) and `make audit` let through, so that they
+# fail only on new ones. Each entry covers one advisory in the exact package
+# versions listed, and stops applying on its expiry date. By then, upgrade the
+# package and delete the entry, or, if it can't be upgraded yet, say why in
+# its statement and give it a new date.
+# Format: https://trivy.dev/latest/docs/configuration/filtering/#trivyignoreyaml
+
+vulnerabilities:
+  - id: CVE-2026-44728
+    purls:
+      - "pkg:npm/%40babel/plugin-transform-modules-systemjs@7.28.5"
+    statement: "High: @babel/plugin-transform-modules-systemjs 7.28.5, fixed in 7.29.4, 8.0.0-alpha.13. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-42280
+    purls:
+      - "pkg:npm/auth0-js@9.29.0"
+    statement: "High: auth0-js 9.29.0, fixed in 10.0.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2025-27152
+    purls:
+      - "pkg:npm/axios@0.24.0"
+    statement: "High: axios 0.24.0, fixed in 1.8.2, 0.30.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-25639
+    purls:
+      - "pkg:npm/axios@0.24.0"
+    statement: "High: axios 0.24.0, fixed in 1.13.5, 0.30.3. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-42033
+    purls:
+      - "pkg:npm/axios@0.24.0"
+    statement: "High: axios 0.24.0, fixed in 1.15.1, 0.31.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-42035
+    purls:
+      - "pkg:npm/axios@0.24.0"
+    statement: "High: axios 0.24.0, fixed in 1.15.1, 0.31.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-42043
+    purls:
+      - "pkg:npm/axios@0.24.0"
+    statement: "High: axios 0.24.0, fixed in 1.15.1, 0.31.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-44486
+    purls:
+      - "pkg:npm/axios@0.24.0"
+    statement: "High: axios 0.24.0, fixed in 1.16.0, 0.32.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-44487
+    purls:
+      - "pkg:npm/axios@0.24.0"
+    statement: "High: axios 0.24.0, fixed in 1.16.0, 0.32.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-44492
+    purls:
+      - "pkg:npm/axios@0.24.0"
+    statement: "High: axios 0.24.0, fixed in 1.16.0, 0.32.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-44495
+    purls:
+      - "pkg:npm/axios@0.24.0"
+    statement: "High: axios 0.24.0, fixed in 1.15.2, 0.31.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-44496
+    purls:
+      - "pkg:npm/axios@0.24.0"
+    statement: "High: axios 0.24.0, fixed in 1.16.0, 0.32.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-111181
+    purls:
+      - "pkg:npm/body-parser@1.20.3"
+    statement: "High: body-parser 1.20.3, fixed in 2.4.0, 1.20.9. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-102276
+    purls:
+      - "pkg:npm/brace-expansion@1.1.12"
+      - "pkg:npm/brace-expansion@2.0.2"
+    statement: "High: brace-expansion 1.1.12, 2.0.2, fixed in 5.0.10, 3.0.7, 2.1.5, 1.1.19. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-102278
+    purls:
+      - "pkg:npm/brace-expansion@1.1.12"
+      - "pkg:npm/brace-expansion@2.0.2"
+    statement: "High: brace-expansion 1.1.12, 2.0.2, fixed in 5.0.11, 3.0.8, 2.1.6, 1.1.20. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-13149
+    purls:
+      - "pkg:npm/brace-expansion@1.1.12"
+      - "pkg:npm/brace-expansion@2.0.2"
+    statement: "High: brace-expansion 1.1.12, 2.0.2, fixed in 5.0.7, 1.1.16, 2.1.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-14257
+    purls:
+      - "pkg:npm/brace-expansion@1.1.12"
+      - "pkg:npm/brace-expansion@2.0.2"
+    statement: "High: brace-expansion 1.1.12, 2.0.2, fixed in 5.0.8, 3.0.3, 2.1.3, 1.1.17. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-69152
+    purls:
+      - "pkg:npm/brace-expansion@1.1.12"
+      - "pkg:npm/brace-expansion@2.0.2"
+    statement: "High: brace-expansion 1.1.12, 2.0.2, fixed in 1.1.18, 2.1.4, 3.0.6, 5.0.9. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-73088
+    purls:
+      - "pkg:npm/browserslist@4.27.0"
+    statement: "High: browserslist 4.27.0, fixed in 4.28.7. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-73089
+    purls:
+      - "pkg:npm/browserslist@4.27.0"
+    statement: "High: browserslist 4.27.0, fixed in 4.28.7. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-87776
+    purls:
+      - "pkg:npm/compression@1.8.1"
+    statement: "High: compression 1.8.1, fixed in 1.8.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-137197
+    purls:
+      - "pkg:npm/cross-spawn@7.0.6"
+    statement: "High: cross-spawn 7.0.6, fixed in 7.1.1, 6.0.8. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-137198
+    purls:
+      - "pkg:npm/cross-spawn@7.0.6"
+    statement: "High: cross-spawn 7.0.6, fixed in 7.1.0, 6.0.7. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-137199
+    purls:
+      - "pkg:npm/cross-spawn@7.0.6"
+    statement: "Critical: cross-spawn 7.0.6, fixed in 7.1.0, 6.0.7. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: GHSA-36jr-mh4h-2g58
+    purls:
+      - "pkg:npm/d3-color@1.4.1"
+      - "pkg:npm/d3-color@2.0.0"
+    statement: "High: d3-color 1.4.1, 2.0.0, fixed in 3.1.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-144292
+    purls:
+      - "pkg:npm/dompurify@3.3.1"
+    statement: "High: dompurify 3.3.1, fixed in 3.5.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-13676
+    purls:
+      - "pkg:npm/fast-uri@3.1.0"
+    statement: "High: fast-uri 3.1.0, fixed in 4.0.1, 3.1.3, 2.4.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-16221
+    purls:
+      - "pkg:npm/fast-uri@3.1.0"
+    statement: "High: fast-uri 3.1.0, fixed in 2.4.3, 3.1.4, 4.1.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-18446
+    purls:
+      - "pkg:npm/fast-uri@3.1.0"
+    statement: "High: fast-uri 3.1.0, fixed in 2.4.4, 3.1.5, 4.1.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-6321
+    purls:
+      - "pkg:npm/fast-uri@3.1.0"
+    statement: "High: fast-uri 3.1.0, fixed in 3.1.1, 2.4.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-6322
+    purls:
+      - "pkg:npm/fast-uri@3.1.0"
+    statement: "High: fast-uri 3.1.0, fixed in 3.1.2, 2.4.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-75975
+    purls:
+      - "pkg:npm/fast-uri@3.1.0"
+    statement: "High: fast-uri 3.1.0, fixed in 2.4.5, 3.1.6, 4.1.3. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-76172
+    purls:
+      - "pkg:npm/fast-uri@3.1.0"
+    statement: "High: fast-uri 3.1.0, fixed in 2.4.5, 3.1.6, 4.1.3. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-84292
+    purls:
+      - "pkg:npm/fast-uri@3.1.0"
+    statement: "High: fast-uri 3.1.0, fixed in 2.4.6, 3.1.7, 4.1.4. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-32141
+    purls:
+      - "pkg:npm/flatted@3.3.3"
+    statement: "High: flatted 3.3.3, fixed in 3.4.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-33228
+    purls:
+      - "pkg:npm/flatted@3.3.3"
+    statement: "High: flatted 3.3.3, fixed in 3.4.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-12143
+    purls:
+      - "pkg:npm/form-data@3.0.4"
+      - "pkg:npm/form-data@4.0.4"
+    statement: "High: form-data 3.0.4, 4.0.4, fixed in 2.5.6, 3.0.5, 4.0.6. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2025-64756
+    purls:
+      - "pkg:npm/glob@10.4.5"
+    statement: "High: glob 10.4.5, fixed in 11.1.0, 10.5.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-106445
+    purls:
+      - "pkg:npm/handlebars@4.7.8"
+    statement: "Critical: handlebars 4.7.8, fixed in 4.7.10. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-106446
+    purls:
+      - "pkg:npm/handlebars@4.7.8"
+    statement: "Critical: handlebars 4.7.8, fixed in 4.7.10. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-33937
+    purls:
+      - "pkg:npm/handlebars@4.7.8"
+    statement: "Critical: handlebars 4.7.8, fixed in 4.7.9. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-33938
+    purls:
+      - "pkg:npm/handlebars@4.7.8"
+    statement: "High: handlebars 4.7.8, fixed in 4.7.9. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-33939
+    purls:
+      - "pkg:npm/handlebars@4.7.8"
+    statement: "High: handlebars 4.7.8, fixed in 4.7.9. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-33940
+    purls:
+      - "pkg:npm/handlebars@4.7.8"
+    statement: "High: handlebars 4.7.8, fixed in 4.7.9. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-33941
+    purls:
+      - "pkg:npm/handlebars@4.7.8"
+    statement: "High: handlebars 4.7.8, fixed in 4.7.9. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-140102
+    purls:
+      - "pkg:npm/http-proxy-middleware@2.0.9"
+    statement: "High: http-proxy-middleware 2.0.9, fixed in 2.0.12, 3.0.11, 4.2.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-29063
+    purls:
+      - "pkg:npm/immutable@3.7.6"
+    statement: "High: immutable 3.7.6, fixed in 4.3.8, 5.1.5, 3.8.3. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-59879
+    purls:
+      - "pkg:npm/immutable@3.7.6"
+    statement: "High: immutable 3.7.6, fixed in 4.3.9, 5.1.8, 3.8.4. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-59880
+    purls:
+      - "pkg:npm/immutable@3.7.6"
+    statement: "High: immutable 3.7.6, fixed in 4.3.9, 5.1.8, 3.8.4. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-46625
+    purls:
+      - "pkg:npm/js-cookie@2.2.1"
+      - "pkg:npm/js-cookie@3.0.5"
+    statement: "High: js-cookie 2.2.1, 3.0.5, fixed in 3.0.7. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-59869
+    purls:
+      - "pkg:npm/js-yaml@3.14.1"
+      - "pkg:npm/js-yaml@4.1.0"
+    statement: "High: js-yaml 3.14.1, 4.1.0, fixed in 3.15.0, 4.3.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-84375
+    purls:
+      - "pkg:npm/js-yaml@3.14.1"
+      - "pkg:npm/js-yaml@4.1.0"
+    statement: "High: js-yaml 3.14.1, 4.1.0, fixed in 4.3.2, 3.15.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: GHSA-5p4m-2wfm-xmqj
+    purls:
+      - "pkg:npm/js-yaml@3.14.1"
+      - "pkg:npm/js-yaml@4.1.0"
+    statement: "High: js-yaml 3.14.1, 4.1.0, fixed in 4.3.1, 3.15.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-1615
+    purls:
+      - "pkg:npm/jsonpath@1.1.1"
+    statement: "High: jsonpath 1.1.1, fixed in 1.3.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-24133
+    purls:
+      - "pkg:npm/jspdf@4.0.0"
+    statement: "High: jspdf 4.0.0, fixed in 4.1.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-24737
+    purls:
+      - "pkg:npm/jspdf@4.0.0"
+    statement: "High: jspdf 4.0.0, fixed in 4.1.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-25535
+    purls:
+      - "pkg:npm/jspdf@4.0.0"
+    statement: "High: jspdf 4.0.0, fixed in 4.2.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-25755
+    purls:
+      - "pkg:npm/jspdf@4.0.0"
+    statement: "High: jspdf 4.0.0, fixed in 4.2.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-25940
+    purls:
+      - "pkg:npm/jspdf@4.0.0"
+    statement: "High: jspdf 4.0.0, fixed in 4.2.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-31898
+    purls:
+      - "pkg:npm/jspdf@4.0.0"
+    statement: "High: jspdf 4.0.0, fixed in 4.2.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-31938
+    purls:
+      - "pkg:npm/jspdf@4.0.0"
+    statement: "Critical: jspdf 4.0.0, fixed in 4.2.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-112942
+    purls:
+      - "pkg:npm/launch-editor@2.12.0"
+    statement: "High: launch-editor 2.12.0, fixed in 2.14.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-4800
+    purls:
+      - "pkg:npm/lodash-es@4.17.21"
+      - "pkg:npm/lodash@4.17.21"
+    statement: "High: lodash and lodash-es 4.17.21, 4.17.21, fixed in 4.18.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-26996
+    purls:
+      - "pkg:npm/minimatch@3.0.8"
+      - "pkg:npm/minimatch@3.1.2"
+      - "pkg:npm/minimatch@5.1.6"
+      - "pkg:npm/minimatch@9.0.1"
+      - "pkg:npm/minimatch@9.0.5"
+    statement: "High: minimatch 3.0.8, 3.1.2, 5.1.6, 9.0.1, 9.0.5, fixed in 10.2.1, 9.0.6, 8.0.5, 7.4.7, 6.2.1, 5.1.7, 4.2.4, 3.1.3. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-27903
+    purls:
+      - "pkg:npm/minimatch@3.0.8"
+      - "pkg:npm/minimatch@3.1.2"
+      - "pkg:npm/minimatch@5.1.6"
+      - "pkg:npm/minimatch@9.0.1"
+      - "pkg:npm/minimatch@9.0.5"
+    statement: "High: minimatch 3.0.8, 3.1.2, 5.1.6, 9.0.1, 9.0.5, fixed in 10.2.3, 9.0.7, 8.0.6, 7.4.8, 6.2.2, 5.1.8, 4.2.5, 3.1.3. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-27904
+    purls:
+      - "pkg:npm/minimatch@3.0.8"
+      - "pkg:npm/minimatch@3.1.2"
+      - "pkg:npm/minimatch@5.1.6"
+      - "pkg:npm/minimatch@9.0.1"
+      - "pkg:npm/minimatch@9.0.5"
+    statement: "High: minimatch 3.0.8, 3.1.2, 5.1.6, 9.0.1, 9.0.5, fixed in 10.2.3, 9.0.7, 8.0.6, 7.4.8, 6.2.2, 5.1.8, 4.2.5, 3.1.4. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-67213
+    purls:
+      - "pkg:npm/nanoid@3.3.11"
+    statement: "High: nanoid 3.3.11, fixed in 3.3.18, 5.1.6. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-67214
+    purls:
+      - "pkg:npm/nanoid@3.3.11"
+    statement: "High: nanoid 3.3.11, fixed in 3.3.16, 5.1.16. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-73086
+    purls:
+      - "pkg:npm/nanoid@3.3.11"
+    statement: "High: nanoid 3.3.11, fixed in 3.3.12, 5.1.11. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2025-12816
+    purls:
+      - "pkg:npm/node-forge@1.3.1"
+    statement: "High: node-forge 1.3.1, fixed in 1.3.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2025-66031
+    purls:
+      - "pkg:npm/node-forge@1.3.1"
+    statement: "High: node-forge 1.3.1, fixed in 1.3.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-118779
+    purls:
+      - "pkg:npm/node-forge@1.3.1"
+    statement: "High: node-forge 1.3.1, fixed in 1.4.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-118782
+    purls:
+      - "pkg:npm/node-forge@1.3.1"
+    statement: "High: node-forge 1.3.1, fixed in 1.4.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-119187
+    purls:
+      - "pkg:npm/node-forge@1.3.1"
+    statement: "High: node-forge 1.3.1, fixed in 1.4.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-119188
+    purls:
+      - "pkg:npm/node-forge@1.3.1"
+    statement: "High: node-forge 1.3.1, fixed in 1.4.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-119190
+    purls:
+      - "pkg:npm/node-forge@1.3.1"
+    statement: "High: node-forge 1.3.1, fixed in 1.4.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-119191
+    purls:
+      - "pkg:npm/node-forge@1.3.1"
+    statement: "High: node-forge 1.3.1, fixed in 1.4.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-119192
+    purls:
+      - "pkg:npm/node-forge@1.3.1"
+    statement: "High: node-forge 1.3.1, fixed in 1.4.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-33891
+    purls:
+      - "pkg:npm/node-forge@1.3.1"
+    statement: "High: node-forge 1.3.1, fixed in 1.4.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-33894
+    purls:
+      - "pkg:npm/node-forge@1.3.1"
+    statement: "High: node-forge 1.3.1, fixed in 1.4.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-33895
+    purls:
+      - "pkg:npm/node-forge@1.3.1"
+    statement: "High: node-forge 1.3.1, fixed in 1.4.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-33896
+    purls:
+      - "pkg:npm/node-forge@1.3.1"
+    statement: "High: node-forge 1.3.1, fixed in 1.4.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-85393
+    purls:
+      - "pkg:npm/node-forge@1.3.1"
+    statement: "High: node-forge 1.3.1, fixed in 1.4.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2021-3803
+    purls:
+      - "pkg:npm/nth-check@1.0.2"
+    statement: "High: nth-check 1.0.2, fixed in 2.0.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-4867
+    purls:
+      - "pkg:npm/path-to-regexp@0.1.12"
+    statement: "High: path-to-regexp 0.1.12, fixed in 0.1.13. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-33671
+    purls:
+      - "pkg:npm/picomatch@2.3.1"
+      - "pkg:npm/picomatch@4.0.3"
+    statement: "High: picomatch 2.3.1, 4.0.3, fixed in 4.0.4, 3.0.2, 2.3.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-45623
+    purls:
+      - "pkg:npm/postcss@7.0.39"
+      - "pkg:npm/postcss@8.5.6"
+    statement: "High: postcss 7.0.39, 8.5.6, fixed in 8.5.12. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-73646
+    purls:
+      - "pkg:npm/postcss@7.0.39"
+      - "pkg:npm/postcss@8.5.6"
+    statement: "High: postcss 7.0.39, 8.5.6, fixed in 8.5.18. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-90711
+    purls:
+      - "pkg:npm/proxy-addr@2.0.7"
+    statement: "Critical: proxy-addr 2.0.7, fixed in 2.0.8. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-27606
+    purls:
+      - "pkg:npm/rollup@2.79.2"
+    statement: "High: rollup 2.79.2, fixed in 2.80.0, 3.30.0, 4.59.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: GHSA-5c6j-r48x-rmvq
+    purls:
+      - "pkg:npm/serialize-javascript@4.0.0"
+      - "pkg:npm/serialize-javascript@6.0.2"
+    statement: "High: serialize-javascript 4.0.0, 6.0.2, fixed in 7.0.3. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-13311
+    purls:
+      - "pkg:npm/shell-quote@1.8.3"
+    statement: "High: shell-quote 1.8.3, fixed in 1.9.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-9277
+    purls:
+      - "pkg:npm/shell-quote@1.8.3"
+    statement: "Critical: shell-quote 1.8.3, fixed in 1.8.4. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-93749
+    purls:
+      - "pkg:npm/source-map-js@1.2.1"
+    statement: "High: source-map-js 1.2.1, fixed in 1.2.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-29074
+    purls:
+      - "pkg:npm/svgo@2.8.0"
+    statement: "High: svgo 2.8.0, fixed in 2.8.1, 3.3.3, 4.0.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-73650
+    purls:
+      - "pkg:npm/svgo@1.3.2"
+      - "pkg:npm/svgo@2.8.0"
+    statement: "High: svgo 1.3.2, 2.8.0, fixed in 2.8.3, 3.3.4, 4.0.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-84370
+    purls:
+      - "pkg:npm/svgo@1.3.2"
+      - "pkg:npm/svgo@2.8.0"
+    statement: "High: svgo 1.3.2, 2.8.0, fixed in 2.8.4, 3.3.5, 4.1.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-27601
+    purls:
+      - "pkg:npm/underscore@1.12.1"
+    statement: "High: underscore 1.12.1, fixed in 1.13.8. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-109383
+    purls:
+      - "pkg:npm/undici@7.16.0"
+    statement: "High: undici 7.16.0, fixed in 6.29.1, 7.30.1, 8.12.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-109829
+    purls:
+      - "pkg:npm/undici@7.16.0"
+    statement: "High: undici 7.16.0, fixed in 7.30.1, 8.12.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-12151
+    purls:
+      - "pkg:npm/undici@7.16.0"
+    statement: "High: undici 7.16.0, fixed in 6.27.0, 7.28.0, 8.5.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-13697
+    purls:
+      - "pkg:npm/undici@7.16.0"
+    statement: "High: undici 7.16.0, fixed in 7.29.0, 8.9.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-1526
+    purls:
+      - "pkg:npm/undici@7.16.0"
+    statement: "High: undici 7.16.0, fixed in 6.24.0, 7.24.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-1528
+    purls:
+      - "pkg:npm/undici@7.16.0"
+    statement: "High: undici 7.16.0, fixed in 6.24.0, 7.24.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-19534
+    purls:
+      - "pkg:npm/undici@7.16.0"
+    statement: "High: undici 7.16.0, fixed in 6.28.1, 7.29.1, 8.10.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-2229
+    purls:
+      - "pkg:npm/undici@7.16.0"
+    statement: "High: undici 7.16.0, fixed in 6.24.0, 7.24.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-87018
+    purls:
+      - "pkg:npm/undici@7.16.0"
+    statement: "High: undici 7.16.0, fixed in 6.29.1, 7.30.1, 8.12.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2025-12758
+    purls:
+      - "pkg:npm/validator@13.15.20"
+    statement: "High: validator 13.15.20, fixed in 13.15.22. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-76844
+    purls:
+      - "pkg:npm/webpack-dev-middleware@5.3.4"
+    statement: "High: webpack-dev-middleware 5.3.4, fixed in 8.3.0, 7.4.6. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-140000
+    purls:
+      - "pkg:npm/websocket-driver@0.7.4"
+    statement: "High: websocket-driver 0.7.4, fixed in 0.8.2. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-140001
+    purls:
+      - "pkg:npm/websocket-driver@0.7.4"
+    statement: "High: websocket-driver 0.7.4, fixed in 0.8.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-140002
+    purls:
+      - "pkg:npm/websocket-driver@0.7.4"
+    statement: "High: websocket-driver 0.7.4, fixed in 0.8.1. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-140003
+    purls:
+      - "pkg:npm/websocket-driver@0.7.4"
+    statement: "High: websocket-driver 0.7.4, fixed in 0.8.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-140004
+    purls:
+      - "pkg:npm/websocket-driver@0.7.4"
+    statement: "Critical: websocket-driver 0.7.4, fixed in 0.8.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-140005
+    purls:
+      - "pkg:npm/websocket-driver@0.7.4"
+    statement: "High: websocket-driver 0.7.4, fixed in 0.8.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-144302
+    purls:
+      - "pkg:npm/websocket-driver@0.7.4"
+    statement: "High: websocket-driver 0.7.4, fixed in 0.8.3. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-144303
+    purls:
+      - "pkg:npm/websocket-driver@0.7.4"
+    statement: "High: websocket-driver 0.7.4, fixed in 0.8.3. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-54466
+    purls:
+      - "pkg:npm/websocket-driver@0.7.4"
+    statement: "Critical: websocket-driver 0.7.4, fixed in 0.7.5. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-140009
+    purls:
+      - "pkg:npm/ws@7.5.10"
+      - "pkg:npm/ws@8.18.3"
+    statement: "High: ws 7.5.10, 8.18.3, fixed in 5.2.8, 6.2.7, 7.5.14, 8.23.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
+  - id: CVE-2026-48779
+    purls:
+      - "pkg:npm/ws@7.5.10"
+      - "pkg:npm/ws@8.18.3"
+    statement: "High: ws 7.5.10, 8.18.3, fixed in 5.2.5, 6.2.4, 7.5.11, 8.21.0. In the lock file on 2026-12-16; waiting for the upgrade."
+    expired_at: 2027-03-16
